@@ -37,9 +37,11 @@ func create_item_card() -> ItemCard:
 	return item_card
 
 func _on_new_wave_button_pressed() -> void:
+	SoundManager.play_sound(SoundManager.Sound.UI)
 	on_shop_next_wave.emit()
 
 func _on_item_purchased(item: ItemBase)->void:
+	SoundManager.play_sound(SoundManager.Sound.UI)
 	var item_card = create_item_card()
 	if item.item_type == ItemBase.ItemType.WEAPON:
 		weapons_container.add_child(item_card)
@@ -75,6 +77,7 @@ func _on_item_card_select(card: ItemCard)->void:
 	combine_button.disabled = not can_merge
 
 func _on_combine_button_pressed() -> void:
+	SoundManager.play_sound(SoundManager.Sound.UI)
 	if not context_card:
 		return
 		
@@ -111,6 +114,7 @@ func _on_combine_button_pressed() -> void:
 
 
 func _on_sell_button_pressed() -> void:
+	SoundManager.play_sound(SoundManager.Sound.UI)
 	if not context_card:
 		return
 	

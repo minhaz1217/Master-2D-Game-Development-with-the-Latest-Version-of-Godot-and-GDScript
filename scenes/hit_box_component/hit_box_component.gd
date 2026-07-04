@@ -27,4 +27,5 @@ func setup(damage: float, critical: float, knockback: float, source: Node2D) -> 
 
 func _on_area_entered(area: Area2D) -> void:
 	if area is HurtBoxComponent:
+		SoundManager.play_sound(SoundManager.Sound.ENEMY_HIT)
 		on_hit_hurtbox.emit(area)

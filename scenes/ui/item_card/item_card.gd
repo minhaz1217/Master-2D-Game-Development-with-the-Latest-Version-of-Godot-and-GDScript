@@ -16,5 +16,6 @@ func _set_item(value: ItemBase)-> void:
 
 
 func _on_pressed() -> void:
+	SoundManager.play_sound(SoundManager.Sound.UI)
 	if item.item_type == ItemBase.ItemType.WEAPON:
 		on_item_card_select.emit(self)

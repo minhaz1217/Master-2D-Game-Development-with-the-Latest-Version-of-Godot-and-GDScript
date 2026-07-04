@@ -18,6 +18,7 @@
 [ext_resource type="Resource" uid="uid://ds2hujhk651t" path="res://scenes/player_bunny/stats_player_bunny.tres" id="16_fir7s"]
 [ext_resource type="Resource" uid="uid://l2r6o6suuhkr" path="res://scenes/player_crazy/stats_player_crazy.tres" id="17_gy0qm"]
 [ext_resource type="Resource" uid="uid://duhbr51rck8mo" path="res://scenes/player_knight/stats_player_knight.tres" id="18_dh340"]
+[ext_resource type="AudioStream" uid="uid://prc8bub0x4s1" path="res://assets/audio/Bg Music.mp3" id="19_8kk48"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_6w4xk"]
 font_size = 64
@@ -100,6 +101,12 @@ visible = false
 
 [node name="SelectionPanel" parent="GameUi" unique_id=680603607 instance=ExtResource("13_s83md")]
 players = Array[ExtResource("13_tp84n")]([ExtResource("14_8kk48"), ExtResource("15_wqbss"), ExtResource("16_fir7s"), ExtResource("17_gy0qm"), ExtResource("18_dh340")])
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=565463674]
+stream = ExtResource("19_8kk48")
+volume_db = -30.0
+autoplay = true
+bus = &"Music"
 
 [connection signal="on_wave_completed" from="Spawner" to="." method="_on_spawner_on_wave_completed"]
 [connection signal="timeout" from="Spawner/SpawnTimer" to="Spawner" method="_on_spawn_timer_timeout"]
