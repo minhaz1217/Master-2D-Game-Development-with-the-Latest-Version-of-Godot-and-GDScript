@@ -5,6 +5,7 @@ class_name Arena
 @export var block_color: Color
 @export var cricical_color: Color
 @export var hp_color: Color
+@export var use_save_data: bool
 
 @onready var spawner: Spawner = $Spawner
 @onready var wave_index_label: Label = $GameUi/WaveIndexLabel
@@ -12,6 +13,7 @@ class_name Arena
 @onready var upgrade_panel: UpgradePanel = %UpgradePanel
 @onready var shop_panel: ShopPanel = %ShopPanel
 @onready var coins_bag: CoinsBag = %CoinsBag
+@onready var selection_panel: SelectionPanel = $GameUi/SelectionPanel
 
 var gold_list : Array[Coins]
 
@@ -21,6 +23,34 @@ func _ready() -> void:
 	Global.on_upgrade_selected.connect(_on_upgrade_selected)
 	Global.on_create_heal_text.connect(_on_create_heal_text)
 	Global.on_enemy_died.connect(_on_enemy_died)
+	
+	if use_save_data:
+		ProgressData.load_game()
+		if ProgressData.has_saved_game:
+			selection_panel.hide()
+			shop_panel.show()
+			
+			var player_scene = Global.available_players[ProgressData.current_player_name]
+			Global.player = player_scene.instantiate()
+			add_child(Global.player)
+			
+			for stat_name in ProgressData.player_stats:
+				Global.player.stats.set(stat_name, ProgressData.player_stats[stat_name])
+			
+			for weapon_data in Global.equipped_weapons:
+				Global.player.add_weapon(weapon_data)
+			
+			for weapon_data in ProgressData.my_weapons:
+				shop_panel.create_item_weapon(weapon_data)
+			
+			for passive_data in ProgressData.my_passives:
+				var item_card = shop_panel.create_item_card()
+				shop_panel.passives_container.add_child(item_card)
+				item_card.item = passive_data
+			
+			spawner.wave_index = ProgressData.current_wave
+			shop_panel.load_shop(spawner.wave_index)
+			Global.game_paused = true
 
 func _process(delta: float) -> void:
 	if Global.game_paused: return

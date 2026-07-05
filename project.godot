@@ -27,6 +27,7 @@ buses/default_bus_layout="uid://giv5d4k6incy"
 
 Global="*res://autoloads/global.gd"
 SoundManager="*uid://n7krct8u44yg"
+ProgressData="*uid://dlrdfj404ia4b"
 
 [display]
 
@@ -34,6 +35,10 @@ window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/size/mode=3
 window/stretch/mode="canvas_items"
+
+[global_group]
+
+arena=""
 
 [gui]
 
